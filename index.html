@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AHMED STORE</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial;}
+
+body{
+    background:black;
+    color:white;
+    text-align:center;
+    overflow-x:hidden;
+}
+
+/* النجوم */
+.stars{
+    position:fixed;
+    width:100%;
+    height:100%;
+    z-index:-1;
+}
+
+.stars span{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    animation:move 10s linear infinite;
+}
+
+@keyframes move{
+    from{transform:translateY(0);}
+    to{transform:translateY(100vh);}
+}
+
+/* الأقسام */
+.categories{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    margin:40px;
+    flex-wrap:wrap;
+}
+
+.box{
+    width:200px;
+    height:150px;
+    border-radius:15px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    font-size:20px;
+    color:white;
+    transition:0.3s;
+}
+
+.t1{background:linear-gradient(45deg,#ff416c,#ff4b2b);}
+.t2{background:linear-gradient(45deg,#2196f3,#00bcd4);}
+.t3{background:linear-gradient(45deg,#8e2de2,#4a00e0);}
+
+.box:hover{
+    transform:scale(1.1);
+}
+
+/* المنتجات */
+.cards{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+    padding:20px;
+}
+
+.card{
+    width:220px;
+    background:white;
+    color:black;
+    padding:10px;
+    border-radius:15px;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+/* زر الرجوع الجديد 🔥 */
+.back-btn{
+    display:inline-block;
+    margin:20px;
+    padding:10px 25px;
+    background:linear-gradient(45deg,#00c6ff,#0072ff);
+    border-radius:30px;
+    cursor:pointer;
+    font-size:18px;
+    color:white;
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+    transition:0.3s;
+}
+
+.back-btn:hover{
+    transform:translateX(-10px) scale(1.1);
+    background:linear-gradient(45deg,#ff416c,#ff4b2b);
+}
+
+/* واتساب */
+.whatsapp{
+    position:fixed;
+    left:10px;
+    bottom:20px;
+    text-align:center;
+}
+
+.whatsapp a{
+    display:block;
+    width:60px;
+    height:60px;
+    background:#25D366;
+    border-radius:50%;
+    line-height:60px;
+    color:white;
+    text-decoration:none;
+    font-size:25px;
+}
+
+/* عني */
+.about{
+    padding:40px;
+    background:#111;
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<h1>🔥 AHMED STORE</h1>
+
+<div id="home">
+    <h2>اختار القسم</h2>
+
+    <div class="categories">
+        <div class="box t1" onclick="showCategory('tshirts')">T-SHIRTS</div>
+        <div class="box t2" onclick="showCategory('jackets')">JACKETS</div>
+        <div class="box t3" onclick="showCategory('shoes')">SHOES</div>
+    </div>
+</div>
+
+<div id="productsPage" style="display:none;">
+    <div class="back-btn" onclick="goHome()">⬅ رجوع</div>
+    <h2 id="title"></h2>
+    <div class="cards" id="list"></div>
+</div>
+
+<div class="about">
+    <h2>ℹ️ ABOUT ME</h2>
+    <p>AHMED THE BEST OF ALL TIME</p>
+</div>
+
+<div class="whatsapp">
+    <div>تواصل معايا</div>
+    <a href="https://wa.me/2001273206259">💬</a>
+</div>
+
+<script>
+/* النجوم */
+const starsContainer = document.getElementById("stars");
+for(let i=0;i<100;i++){
+    let star=document.createElement("span");
+    star.style.left=Math.random()*100+"%";
+    star.style.top=Math.random()*100+"%";
+    star.style.animationDuration=(5+Math.random()*5)+"s";
+    starsContainer.appendChild(star);
+}
+
+/* المنتجات بالصور */
+const data = {
+    tshirts:[
+        {name:"Black T-Shirt",price:120,img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab"}
+    ],
+    jackets:[
+        {name:"Black Jacket",price:250,img:"https://images.unsplash.com/photo-1548883354-94bcfe321cbb"},
+        {name:"Winter Jacket",price:300,img:"https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf"},
+        {name:"Modern Jacket",price:280,img:"https://images.unsplash.com/photo-1591047139829-d91aecb6caea"},
+        {name:"ahmed jacket",price:320,img:"https://images.unsplash.com/photo-1591047139829-d91aecb6caea"}
+    ],
+    shoes:[
+        {name:"Sport Shoes",price:350,img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff"}
+    ]
+};
+
+function showCategory(cat){
+    document.getElementById("home").style.display="none";
+    document.getElementById("productsPage").style.display="block";
+
+    let list=document.getElementById("list");
+    list.innerHTML="";
+    document.getElementById("title").innerText=cat;
+
+    data[cat].forEach(p=>{
+        list.innerHTML+=`
+        <div class="card">
+            <img src="${p.img}">
+            <h3>${p.name}</h3>
+            <p>${p.price} EGP</p>
+            <button onclick="buy()">BUY NOW</button>
+        </div>`;
+    });
+}
+
+function goHome(){
+    document.getElementById("home").style.display="block";
+    document.getElementById("productsPage").style.display="none";
+}
+
+function buy(){
+    alert("تم إضافة المنتج 🛒");
+}
+</script>
+
+</body>
+</html>
